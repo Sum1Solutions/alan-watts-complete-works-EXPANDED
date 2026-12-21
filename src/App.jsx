@@ -361,7 +361,7 @@ export default function App() {
                 Notes compiled from official listings and public archives. Always cross‑check against the <a href="https://alanwatts.org" target="_blank" rel="noopener noreferrer" style={{color: 'var(--orange)'}}>Alan Watts Organization</a> for canonical metadata.
               </div>
               <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
-                <span><strong>Disclaimer:</strong> Information provided "as is". AI responses are automated - use with caution.</span>
+                <span><strong>Disclaimer:</strong> Sum1namedAlan is an AI. It is not Alan Watts, is not affiliated with or endorsed by the Alan Watts Organization, and is not therapy or medical advice. Its answers can be wrong. In crisis, call or text 988 (US).</span>
                 <span>•</span>
                 <span>Created by <a href="https://sum1solutions.com" target="_blank" rel="noopener noreferrer" style={{color: 'var(--orange)'}}>Sum1 Solutions</a></span>
               </div>

@@ -29,7 +29,7 @@ describe('ChatBot Component', () => {
     render(<ChatBot />);
     
     expect(screen.getByText(/Sum1NamedAlan/)).toBeInTheDocument();
-    expect(screen.getByText(/Hello! I'm Sum1namedAlan/)).toBeInTheDocument();
+    expect(screen.getByText(/I'm Sum1namedAlan, an AI study companion/)).toBeInTheDocument();
   });
 
   it('should display theme toggle when showThemeToggle is true', () => {
@@ -41,7 +41,7 @@ describe('ChatBot Component', () => {
   it('should send message on Enter key press', async () => {
     render(<ChatBot onContentRequest={mockOnContentRequest} />);
     
-    const input = screen.getByPlaceholderText(/Ask about Alan's journey/);
+    const input = screen.getByPlaceholderText(/Ask about Watts's ideas/);
     const sendButton = screen.getByText('Send');
     
     fireEvent.change(input, { target: { value: 'What is anxiety?' } });
@@ -63,7 +63,7 @@ describe('ChatBot Component', () => {
 
     render(<ChatBot />);
     
-    const input = screen.getByPlaceholderText(/Ask about Alan's journey/);
+    const input = screen.getByPlaceholderText(/Ask about Watts's ideas/);
     const sendButton = screen.getByText('Send');
     
     fireEvent.change(input, { target: { value: 'Test message' } });
@@ -77,7 +77,7 @@ describe('ChatBot Component', () => {
   it('should maintain focus on input after sending message', async () => {
     render(<ChatBot />);
     
-    const input = screen.getByPlaceholderText(/Ask about Alan's journey/);
+    const input = screen.getByPlaceholderText(/Ask about Watts's ideas/);
     
     fireEvent.change(input, { target: { value: 'Test message' } });
     fireEvent.keyDown(input, { key: 'Enter' });
@@ -90,7 +90,7 @@ describe('ChatBot Component', () => {
   it('should trigger content recommendations', async () => {
     render(<ChatBot onContentRequest={mockOnContentRequest} />);
     
-    const input = screen.getByPlaceholderText(/Ask about Alan's journey/);
+    const input = screen.getByPlaceholderText(/Ask about Watts's ideas/);
     
     fireEvent.change(input, { target: { value: 'I am anxious' } });
     fireEvent.keyDown(input, { key: 'Enter' });

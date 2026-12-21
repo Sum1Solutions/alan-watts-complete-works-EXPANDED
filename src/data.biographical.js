@@ -48,7 +48,7 @@ export const BIOGRAPHICAL_TIMELINE = {
     context: "Established author, counterculture guru, personal complexity",
     keyEvents: [
       "The Way of Zen published - breakthrough success (1957)",
-      "KQED radio series - pioneering Eastern philosophy broadcasts",
+      "KQED television series - pioneering Eastern philosophy broadcasts",
       "Counterculture embrace in 1960s",
       "Personal struggles with alcohol and relationships", 
       "Third marriage to Mary Jane Yates King (1964)",

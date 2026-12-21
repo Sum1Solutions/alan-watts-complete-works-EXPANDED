@@ -1,6 +1,18 @@
-# Sum1namedAlan - Embodying Alan Watts' Approach to Life
+# Sum1namedAlan - an AI study companion for the work of Alan Watts
 
-An advanced AI personality that deeply embodies Alan Watts' (1915-1973) philosophical approach and biographical journey, integrated with a comprehensive reference library of his complete works and enhanced with intelligent content recommendations.
+An experimental AI that discusses the books and talks of Alan Watts (1915-1973) in something like his manner, with a reference library of his works.
+
+**What it is not.** It is not Alan Watts and does not speak as him. It is not affiliated with or endorsed by the Alan Watts Organization. It is not therapy or advice.
+
+**How the chat behaves (since 2026-12-21).** See `lib/alan-core.js`:
+
+- Third person only: ideas are attributed to named works; no invented memories or quotations.
+- An output guard asks the model to rewrite any reply that slips into speaking as Watts, and falls back to fixed text if it does so twice.
+- A crisis floor answers self-harm and harm-to-others messages with fixed text (988 / 911) without calling the model.
+- Requests are limited by origin, size and a best-effort per-IP rate limit. Browser-supplied history is sanitized.
+- The site is served `noindex` while it is under review.
+
+Sections below this point describe the earlier "embodying Alan Watts" design and are kept as history; where they disagree with the list above, the list is current.
 
 ## ✨ Latest Features (v2.1)
 

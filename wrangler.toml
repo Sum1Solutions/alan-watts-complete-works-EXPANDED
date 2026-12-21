@@ -7,4 +7,3 @@ binding = "AI"
 
 [vars]
 ENVIRONMENT = "production"
-CF_API_TOKEN = "ujEmwqFMIA-liToMoyjSIYnH3EJv1ZSw4Cpxwwrh"

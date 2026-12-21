@@ -4,7 +4,7 @@ import { getContentRecommendations } from './data.enhanced.js';
 export default function ChatBot({ currentTab = 'books', isEmbedded = false, showThemeToggle = false, onContentRequest = null }) {
   const [isOpen, setIsOpen] = useState(true);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hello! I'm Sum1namedAlan. I embody [Alan Watts'](https://en.wikipedia.org/wiki/Alan_Watts) (1915-1973) approach to understanding life - his curiosity about how Eastern wisdom could illuminate Western living, his journey from Anglican priest to Zen interpreter, his struggles with authenticity and his insights about the \"cosmic game\" we're all playing.\n\nI can share what's known about how he figured things out, discuss his philosophy, and guide you through his works. Let's chat!" }
+    { role: 'assistant', content: "Hello! I'm Sum1namedAlan, an AI study companion for the work of [Alan Watts](https://en.wikipedia.org/wiki/Alan_Watts) (1915-1973). I'm not Alan Watts and I don't speak as him. I can talk through his ideas in something like his manner, tell you which book or talk an idea comes from, and help you find your way around the library on this page.\n\nThese are ideas to think with, not therapy or advice. What are you curious about?" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -139,12 +139,6 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
       const conversationHistory = recentMessages.filter(msg => !msg.isContextUpdate);
       const contextUpdates = recentMessages.filter(msg => msg.isContextUpdate);
 
-      console.log('Sending chat request:', {
-        message: userMessage,
-        history: conversationHistory.slice(-6),
-        currentSection: currentTab,
-        contextUpdates: contextUpdates
-      });
 
       // Use production API for both dev and production
       const apiUrl = window.location.hostname === 'localhost' 
@@ -163,7 +157,6 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
       });
       
       console.log('Response status:', response.status);
-      console.log('Response headers:', response.headers);
       
       if (!response.ok) {
         const errorText = await response.text();
@@ -172,7 +165,6 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
       }
       
       const data = await response.json();
-      console.log('Response data:', data);
       
       if (data.response) {
         setMessages(prev => [...prev, { 
@@ -323,7 +315,7 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
               background: '#6b7280',
               animation: 'pulse 1.5s ease-in-out infinite'
             }} />
-            <div>Sum1namedAlan is contemplating...</div>
+            <div>Sum1namedAlan is thinking...</div>
           </div>
         )}
         <div ref={messagesEndRef} />
@@ -341,7 +333,7 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && !e.shiftKey && input.trim() && sendMessage()}
-          placeholder="Ask about Alan's journey, philosophy, how he figured things out..."
+          placeholder="Ask about Watts's ideas, books and talks..."
           disabled={isLoading}
           autoFocus
           style={{

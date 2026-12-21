@@ -16,3 +16,6 @@
 
 # Misc
 .DS_Store
+
+# Wrangler local state
+.wrangler
