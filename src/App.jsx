@@ -38,7 +38,7 @@ const KQEDView = () => (
         <div className="chip">KQED Episode • {e.no}</div>
         <h3 className="title">{e.title}</h3>
         {e.notes && <p className="notes">{e.notes}</p>}
-        <a className="linkbtn" href={e.link} target="_blank" rel="noreferrer">Open episode ↗</a>
+        <a className="linkbtn" href={e.link} target="_blank" rel="noreferrer">{e.series ? "Open full series recording ↗" : "Open episode ↗"}</a>
       </article>
     ))}
   </div>
@@ -51,7 +51,7 @@ const EssentialsView = () => (
         <div className="chip">Essential Lectures • {e.no}</div>
         <h3 className="title">{e.title}</h3>
         {e.notes && <p className="notes">{e.notes}</p>}
-        <a className="linkbtn" href={e.link} target="_blank" rel="noreferrer">Open episode ↗</a>
+        <a className="linkbtn" href={e.link} target="_blank" rel="noreferrer">{e.series ? "Open full series recording ↗" : "Open episode ↗"}</a>
       </article>
     ))}
   </div>

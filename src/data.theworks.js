@@ -8,12 +8,12 @@ export const THE_WORKS = [
         source: "https://alanwatts.com/products/the-works",
         recordings: [
           { title: "We As Organism", link: "https://www.youtube.com/watch?v=KpMGbjvBXSE" },
-          { title: "Do You Do It, or Does It Do You", link: "https://www.youtube.com/watch?v=7FgVGt96Ks" },
+          { title: "Do You Do It, or Does It Do You", link: "" },
           { title: "Coincidence of Opposites", link: "https://www.youtube.com/watch?v=y7iNDzvJrZI" },
           { title: "Learning the Human Game", link: "https://www.youtube.com/watch?v=iTKZqtVdT9Q" },
           { title: "Myth of Myself", link: "https://www.youtube.com/watch?v=C48hI9Qb2q4" },
-          { title: "Intellectual Yoga", link: "https://www.youtube.com/watch?v=sMcxSsd7Xk4" },
-          { title: "Man in Nature", link: "https://www.youtube.com/watch?v=UPbZRCFbTUc" },
+          { title: "Intellectual Yoga", link: "" },
+          { title: "Man in Nature", link: "" },
           { title: "Doing Itself", link: "" }
         ]
       },
@@ -35,8 +35,8 @@ export const THE_WORKS = [
         title: "Comparative Philosophy (8 recordings)",
         source: "https://alanwatts.com/products/the-works",
         recordings: [
-          { title: "Seeing Through the Net", link: "https://www.youtube.com/watch?v=591E6zqWqA8" },
-          { title: "Mind Over Mind", link: "https://www.youtube.com/watch?v=qwwwNCTZlL4" },
+          { title: "Seeing Through the Net", link: "" },
+          { title: "Mind Over Mind", link: "" },
           { title: "Eastern Thought in the West", link: "" },
           { title: "Mysticism and Morality", link: "https://www.youtube.com/watch?v=_z21CP4osyc" },
           { title: "Psychology of Mystical Experience", link: "https://www.youtube.com/watch?v=FNAkFBDEpZ4" },
@@ -51,7 +51,7 @@ export const THE_WORKS = [
         recordings: [
           { title: "Of Itself So", link: "" },
           { title: "Thou Art That", link: "" },
-          { title: "Mythology of Hinduism", link: "https://www.youtube.com/watch?v=09e-ujfT5cY" },
+          { title: "Mythology of Hinduism", link: "" },
           { title: "Game of Hide and Seek", link: "https://www.youtube.com/watch?v=v90O2aeW4KA" },
           { title: "The Cosmic Drama", link: "" },
           { title: "The Middle Way", link: "" },

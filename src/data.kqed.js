@@ -14,8 +14,8 @@ export const KQED_EPISODES = [
   { no: 12, title: "Law and Order", link: "https://archive.org/details/AlanWatts-LawAndOrder-Kqed-1959", notes: "Ritual, order, and spontaneity; social vs natural law." },
   { no: 13, title: "Omnipotence", link: "https://archive.org/details/AlanWatts-Omnipotence-Kqed-1959", notes: "Limits of control and the illusion of total power." },
   { no: 14, title: "The Life of Zen", link: "https://archive.org/details/AlanWatts-TheLifeOfZen-Kqed-1959", notes: "Historical/practical overview of Zen as lived art." },
-  { no: 15, title: "Zen in Painting", link: "https://archive.org/details/06.easternwisdom", notes: "Aesthetics and spontaneity in painting." },
-  { no: 16, title: "Zen in Gardens and Architecture", link: "https://archive.org/details/06.easternwisdom", notes: "Space, emptiness, and form in landscape/architecture." },
-  { no: 17, title: "Zen in Fencing and Judo", link: "https://archive.org/details/06.easternwisdom", notes: "Discipline and no-mind in martial arts." },
-  { no: 18, title: "Buddhism and Christianity", link: "https://archive.org/details/06.easternwisdom", notes: "Comparative reading aimed at dialogue." }
+  { no: 15, title: "Zen in Painting", link: "https://archive.org/details/alan-watts-eastern-wisdom-modern-life-10hr-22m-tv-1959-60", series: true, notes: "Aesthetics and spontaneity in painting." },
+  { no: 16, title: "Zen in Gardens and Architecture", link: "https://archive.org/details/alan-watts-eastern-wisdom-modern-life-10hr-22m-tv-1959-60", series: true, notes: "Space, emptiness, and form in landscape/architecture." },
+  { no: 17, title: "Zen in Fencing and Judo", link: "https://archive.org/details/alan-watts-eastern-wisdom-modern-life-10hr-22m-tv-1959-60", series: true, notes: "Discipline and no-mind in martial arts." },
+  { no: 18, title: "Buddhism and Christianity", link: "https://archive.org/details/alan-watts-eastern-wisdom-modern-life-10hr-22m-tv-1959-60", series: true, notes: "Comparative reading aimed at dialogue." }
 ]

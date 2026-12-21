@@ -128,7 +128,7 @@ export const ENHANCED_ESSENTIALS = [
   {
     no: 1,
     title: "Nothingness",
-    link: "https://www.youtube.com/watch?v=ssf7P-Sgcrk",
+    link: "https://tv.apple.com/us/show/the-essential-lectures-of-alan-watts/umc.cmc.4wx9mvmktmm3zmsau8bd5bllk",
     notes: "The creative void and fertile emptiness as the source of all things.",
     themes: ["Emptiness", "Void", "Creativity", "Buddhist Philosophy", "Taoism"],
     concepts: ["Sunyata", "Creative Void", "Emptiness", "Space", "Potential", "Non-Being"],

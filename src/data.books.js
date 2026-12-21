@@ -17,7 +17,7 @@ export const BOOKS = [
   { year: "1972", title: "In My Own Way (Autobiography)", link: "https://archive.org/details/inmyownwayautobi0000watt", notes: "Memoir tying life to philosophy; valuable meta‑commentary." },
   { year: "1973", title: "Cloud‑Hidden, Whereabouts Unknown", link: "https://archive.org/details/cloudhiddenwhere00watt", notes: "Seasonal, pastoral meditations; late‑style wu‑wei—playful, ecological, unforced." },
   { year: "1975", title: "Tao: The Watercourse Way", link: "https://openlibrary.org/works/OL19359096W/Tao_The_Watercourse_Way", notes: "Posthumous synthesis with Al Huang; exposition of Taoist text and praxis." },
-  { year: "2006", title: "Eastern Wisdom, Modern Life (Collected Talks)", link: "https://www.newworldlibrary.com/books/easternwisdom-moderlife", notes: "Curated broadcast essays; applied ethics of everyday life." },
+  { year: "2006", title: "Eastern Wisdom, Modern Life (Collected Talks)", link: "https://www.newworldlibrary.com/books/eastern-wisdom-modern-life", notes: "Curated broadcast essays; applied ethics of everyday life." },
   { year: "2017", title: "The Collected Letters of Alan Watts", link: "https://www.newworldlibrary.com/books/the-collected-letters-of-alan-watts", notes: "Reveals private doubts and craft; crucial for triangulating dates and development." },
   { year: "2020", title: "Just So", link: "https://www.soundstrue.com/products/just-so", notes: "Late essays; money/materialism with nondual clarity for modern concerns." }
 ]
