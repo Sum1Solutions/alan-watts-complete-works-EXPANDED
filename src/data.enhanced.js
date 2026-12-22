@@ -175,16 +175,43 @@ export const CONTENT_THEMES = {
   "consciousness": ["The Book", "The Joyous Cosmology", "Psychotherapy East and West"]
 };
 
+// Natural-language words that should map to each theme key, so a query like
+// "I'm feeling anxious" reaches the "anxiety" theme (plain substring matching
+// missed these). Each theme's own key word is matched too. Kept deliberately
+// tight: unrelated queries (e.g. "what's the weather today?") match nothing.
+const THEME_SYNONYMS = {
+  "anxiety": ["anxiety", "anxious", "worried", "worry", "nervous", "insecure", "insecurity", "fear", "afraid", "stress", "stressed", "dread"],
+  "ego": ["ego", "self", "selfish", "who am i"],
+  "death": ["death", "dying", "die", "dead", "mortality", "grief", "loss"],
+  "nature": ["nature", "natural", "earth", "environment", "wilderness"],
+  "time": ["time", "future", "past", "temporal", "impermanence"],
+  "meditation": ["meditation", "meditate", "mindful", "mindfulness", "stillness", "contemplation"],
+  "happiness": ["happiness", "happy", "joy", "joyful", "contentment", "fulfilment", "fulfillment"],
+  "control": ["control", "controlling", "power", "surrender", "grasping", "letting go"],
+  "identity": ["identity", "self", "who am i", "true self"],
+  "zen": ["zen", "satori", "koan"],
+  "suffering": ["suffering", "suffer", "pain", "hurt", "misery", "anguish"],
+  "present moment": ["present moment", "the present", "right now", "here and now"],
+  "emptiness": ["emptiness", "empty", "void", "nothingness", "nothing"],
+  "eastern philosophy": ["eastern philosophy", "buddhism", "buddhist", "taoism", "taoist", "hindu", "hinduism", "vedanta"],
+  "consciousness": ["consciousness", "conscious", "awareness", "aware", "mind"],
+};
+
 // Function to get recommendations based on query themes
 export function getContentRecommendations(queryText) {
   const recommendations = new Set();
   const lowerQuery = queryText.toLowerCase();
-  
+  // Tokenise into whole words so single-word triggers match exactly (avoids
+  // e.g. "today" hitting a "day" trigger); multi-word triggers use substring.
+  const words = new Set(lowerQuery.split(/[^a-z']+/).filter(Boolean));
+
   Object.entries(CONTENT_THEMES).forEach(([theme, content]) => {
-    if (lowerQuery.includes(theme) || theme.split(' ').some(word => lowerQuery.includes(word))) {
+    const triggers = THEME_SYNONYMS[theme] || [theme];
+    const hit = triggers.some(t => (t.includes(' ') ? lowerQuery.includes(t) : words.has(t)));
+    if (hit) {
       content.forEach(item => recommendations.add(item));
     }
   });
-  
+
   return Array.from(recommendations).slice(0, 5); // Limit to top 5 recommendations
 }
