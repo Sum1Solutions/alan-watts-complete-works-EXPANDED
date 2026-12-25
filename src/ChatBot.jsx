@@ -9,7 +9,7 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [lastKnownTab, setLastKnownTab] = useState(currentTab);
-  const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const inputRef = useRef(null);
   
   // Theme toggle state and logic (only when showThemeToggle is true)
@@ -35,10 +35,10 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
   };
   
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messagesContainerRef.current) messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
   };
 
-  const renderMessageContent = (content) => {
+  const renderMessageContent = (content, role) => {
     // Simple markdown-like link parsing for [text](url)
     const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
     const parts = [];
@@ -59,7 +59,7 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
           target="_blank" 
           rel="noopener noreferrer"
           style={{
-            color: '#667eea',
+            color: role === 'user' ? 'var(--chat-fill-ink)' : 'var(--primary)',
             textDecoration: 'underline',
             fontWeight: 500
           }}
@@ -94,11 +94,7 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
   };
   
   useEffect(() => {
-    scrollToBottom();
-    // Maintain focus on input during conversation
-    if (!isLoading && inputRef.current) {
-      inputRef.current.focus();
-    }
+    if (messages.length > 1) scrollToBottom();
   }, [messages, isLoading]);
 
   // Send lightweight context update when tab changes
@@ -222,9 +218,9 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
       {/* Header */}
       <div style={{
         padding: '20px',
-        background: 'var(--orange)',
-        color: 'white',
-        borderRadius: isMobile ? '12px 12px 0 0' : '0',
+        background: 'var(--chat-fill)',
+        color: 'var(--chat-fill-ink)',
+        borderRadius: '2px 2px 0 0',
         display: 'flex',
         justifyContent: showThemeToggle ? 'space-between' : 'center',
         alignItems: 'center'
@@ -256,7 +252,7 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
       </div>
       
       {/* Messages */}
-      <div style={{
+      <div ref={messagesContainerRef} style={{
         flex: 1,
         overflowY: 'auto',
         padding: '20px',
@@ -278,17 +274,17 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
             }}
           >
             <div style={{
-              maxWidth: '80%',
+            maxWidth: isMobile ? '100%' : '85%',
               padding: '12px 16px',
-              borderRadius: '12px',
+            borderRadius: '2px',
               background: msg.role === 'user' 
-                ? 'var(--orange)'
+              ? 'var(--chat-fill)'
                 : 'var(--card)',
-              color: msg.role === 'user' ? 'white' : 'var(--fg)',
-              fontSize: '14px',
+            color: msg.role === 'user' ? 'var(--chat-fill-ink)' : 'var(--fg)',
+            fontSize: '16px',
               lineHeight: '1.5'
             }}>
-              {renderMessageContent(msg.content)}
+            {renderMessageContent(msg.content, msg.role)}
             </div>
             <div style={{
               fontSize: '10px',
@@ -318,7 +314,6 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
             <div>Sum1namedAlan is thinking...</div>
           </div>
         )}
-        <div ref={messagesEndRef} />
       </div>
       
       {/* Input */}
@@ -335,14 +330,12 @@ export default function ChatBot({ currentTab = 'books', isEmbedded = false, show
           onKeyDown={e => e.key === 'Enter' && !e.shiftKey && input.trim() && sendMessage()}
           placeholder="Ask about Watts's ideas, books and talks..."
           disabled={isLoading}
-          autoFocus
           style={{
             flex: 1,
             padding: '10px 14px',
             border: '1px solid #d1d5db',
             borderRadius: '8px',
-            fontSize: '14px',
-            outline: 'none',
+            fontSize: '16px', minWidth: 0, minHeight: '44px', boxSizing: 'border-box',
             transition: 'border-color 0.2s'
           }}
           onFocus={e => e.target.style.borderColor = 'var(--orange)'}

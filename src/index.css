@@ -140,3 +140,25 @@ h1 { margin:0; font-size:22px; }
 .list { display:grid; gap:8px; padding:0; list-style:none; }
 .list li { padding:8px 10px; border:1px solid var(--border); border-radius:10px; background:var(--card); }
 .footer { margin-top:24px; font-size:12px; color:var(--muted); }
+
+/* Local archive study: flat geometry with the archive's warm earth tones. */
+:root { --bg:#f4efe3; --fg:#202c25; --muted:#495c50; --border:#768478; --card:#fffaf0; --chat-bg:#f8f1e2; --content-bg:#f4efe3; --primary:#883b22; --primary-soft:#ac5232; --primary-light:#f1dac9; --accent:#76551a; --active-ink:#fff; --chat-fill:#78331f; --chat-fill-ink:#fff; }
+[data-theme="dark"] { --bg:#17231d; --fg:#f7f0df; --muted:#d3dacc; --border:#778b7b; --card:#233329; --chat-bg:#17231d; --content-bg:#17231d; --primary:#efb08c; --primary-soft:#efb08c; --primary-light:#354a3b; --accent:#efcf84; --active-ink:#241b16; --chat-fill:#e9a57b; --chat-fill-ink:#21170f; }
+header { position:static; background:var(--bg); backdrop-filter:none; border-bottom:2px solid var(--border); }
+.tab { min-height:44px; border-radius:2px; border:1px solid var(--border); font-weight:650; }
+.tab.active { background:var(--primary); color:var(--active-ink); box-shadow:none; }
+.tab:hover { transform:none; box-shadow:none; }
+.cards { gap:16px; }
+.card, .group, .list li { border:1px solid var(--border); border-radius:2px; box-shadow:none; }
+.card { padding:22px; }
+.card::before { display:none; }
+.card:hover { transform:none; box-shadow:none; border-color:var(--primary); }
+.chip { font-size:13px; letter-spacing:.08em; }
+.title { font-size:20px; line-height:1.25; font-weight:700; }
+.notes { font-size:16px; line-height:1.55; opacity:1; }
+.linkbtn, .mobile-jump { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border:1px solid var(--primary); border-radius:2px; background:transparent; color:var(--primary); font-weight:700; text-decoration:none; }
+.linkbtn:hover, .mobile-jump:hover { background:var(--primary); color:var(--active-ink); transform:none; box-shadow:none; }
+.mobile-jump { margin:8px 0 16px; }
+.mobile-chat { padding:16px; background:var(--content-bg); }
+:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }

@@ -104,3 +104,10 @@ describe('ChatBot Component', () => {
     });
   });
 });
+
+it('does not pull focus or scroll the page on initial render', () => {
+  vi.clearAllMocks();
+  render(<ChatBot />);
+  expect(screen.getByPlaceholderText(/Ask about Watts's ideas/)).not.toHaveFocus();
+  expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+});

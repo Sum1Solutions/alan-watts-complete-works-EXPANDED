@@ -277,9 +277,9 @@ export default function App() {
   return (
     <div style={{
       display: 'flex',
-      height: '100vh',
-      width: '100vw',
-      overflow: 'hidden'
+      height: isDesktop ? '100vh' : 'auto',
+      width: '100%',
+      overflow: isDesktop ? 'hidden' : 'visible'
     }}>
       {/* Desktop: Left Column Content Area */}
       {isDesktop ? (
@@ -411,7 +411,7 @@ export default function App() {
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          height: '100vh'
+        minHeight: '100vh'
         }}>
           <header>
             <div className="container">
@@ -439,7 +439,8 @@ export default function App() {
             </div>
           </header>
           
-          <main className="container" style={{flex: 1, paddingTop:'12px'}}>
+      <main id="mobile-library" className="container" style={{flex: 1, paddingTop:'12px'}}>
+        <a className="mobile-jump" href="#mobile-chat">Go to study companion ↓</a>
             {/* AI Recommendations */}
             <RecommendationsView recommendations={aiRecommendations} />
             {tab === 'all' && <AllView />}
@@ -450,12 +451,8 @@ export default function App() {
           </main>
           
           {/* Mobile: Chat at bottom */}
-          <div style={{
-            position: 'sticky',
-            bottom: 0,
-            zIndex: 20,
-            maxHeight: '50vh'
-          }}>
+      <div id="mobile-chat" className="mobile-chat">
+        <a className="mobile-jump" href="#mobile-library">Back to archive ↑</a>
             <ChatBot 
               currentTab={tab} 
               isEmbedded={true} 
